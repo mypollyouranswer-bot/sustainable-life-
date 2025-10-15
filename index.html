@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainable Life</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fbf8; /* Light Eco-friendly background */
+        }
+        .section {
+            display: none;
+        }
+        .active-section {
+            display: block;
+        }
+        .chat-message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .user-message {
+            background-color: #e0f2f1; /* Light Cyan */
+            color: #004d40; /* Dark Teal */
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        .ai-message {
+            background-color: #d4edda; /* Light Mint */
+            color: #155724; /* Dark Green */
+            align-self: flex-start;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-[#006400]">Sustainable Life</h1>
+            <nav class="space-x-4 flex items-center">
+                <button onclick="showSection('home')" id="nav-home" class="nav-button active:font-semibold text-gray-700 hover:text-[#228B22] transition duration-150 p-2 rounded-lg">Home</button>
+                <button onclick="showSection('chatbot')" id="nav-chatbot" class="nav-button active:font-semibold text-gray-700 hover:text-[#228B22] transition duration-150 p-2 rounded-lg">✨ Eco-Chatbot</button>
+                <button onclick="showSection('about')" id="nav-about" class="nav-button active:font-semibold text-gray-700 hover:text-[#228B22] transition duration-150 p-2 rounded-lg">About Us</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8 flex-grow">
+
+        <!-- Home Section -->
+        <section id="home" class="section active-section">
+            <h2 class="text-4xl font-extrabold text-[#008000] mb-6 border-b-2 border-green-300 pb-2">Your Guide to Sustainable Living</h2>
+            <p class="text-gray-600 mb-8 text-lg">Embracing a sustainable lifestyle is about making conscious choices that reduce our environmental impact and promote ecological balance. Start small, stay consistent, and inspire others!</p>
+
+            <!-- Sustainability Pillars Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- 1. Reduce Waste & Reuse -->
+                <div class="bg-white p-6 rounded-xl shadow-md transition transform hover:scale-[1.02] duration-300 border-t-4 border-green-500">
+                    <div class="flex items-center mb-3">
+                        <svg class="w-8 h-8 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        <h3 class="text-xl font-semibold text-gray-800">Mindful Consumption (Rethink, Refuse, Reduce)</h3>
+                    </div>
+                    <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                        <li>**Compost** food scraps and garden waste.</li>
+                        <li>Carry a **reusable water bottle** and coffee cup.</li>
+                        <li>Say **no to single-use plastics** like straws and cutlery.</li>
+                        <li>Buy **second-hand** clothing and electronics.</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Energy Efficiency -->
+                <div class="bg-white p-6 rounded-xl shadow-md transition transform hover:scale-[1.02] duration-300 border-t-4 border-green-500">
+                    <div class="flex items-center mb-3">
+                        <svg class="w-8 h-8 text-yellow-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.001 12.001 0 002 15.464c0 3.076 1.13 5.922 3.116 8.25M15 17h1a2 2 0 002-2V5a2 2 0 00-2-2H9a2 2 0 00-2 2v10a2 2 0 002 2h1M9 17v2a2 2 0 002 2h4a2 2 0 002-2v-2"></path></svg>
+                        <h3 class="text-xl font-semibold text-gray-800">Conserve Energy & Water</h3>
+                    </div>
+                    <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                        <li>Switch to **LED bulbs** throughout your home.</li>
+                        <li>Unplug electronics (phantom load) when not in use.</li>
+                        <li>Take **shorter showers** and fix leaky faucets.</li>
+                        <li>Wash clothes in **cold water** to save heating energy.</li>
+                    </ul>
+                </div>
+
+                <!-- 3. Sustainable Transportation -->
+                <div class="bg-white p-6 rounded-xl shadow-md transition transform hover:scale-[1.02] duration-300 border-t-4 border-green-500">
+                    <div class="flex items-center mb-3">
+                        <svg class="w-8 h-8 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12L5 14L8 11M16 12L18 14L21 11M8 17h8a2 2 0 002-2v-4a2 2 0 00-2-2H8a2 2 0 00-2 2v4a2 2 0 002 2z"></path></svg>
+                        <h3 class="text-xl font-semibold text-gray-800">Eco-Friendly Mobility</h3>
+                    </div>
+                    <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                        <li>**Walk or bike** for short distances whenever possible.</li>
+                        <li>Use **public transport** or carpool for commutes.</li>
+                        <li>Consider an electric vehicle or hybrid car.</li>
+                        <li>**Fly less** or purchase carbon offsets for necessary air travel.</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Ethical Food Choices -->
+                <div class="bg-white p-6 rounded-xl shadow-md transition transform hover:scale-[1.02] duration-300 border-t-4 border-green-500">
+                    <div class="flex items-center mb-3">
+                        <svg class="w-8 h-8 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2v5a1 1 0 01-1 1h-2a1 1 0 01-1-1v-5c-1.657 0-3-.895-3-2s1.343-2 3-2h2z"></path></svg>
+                        <h3 class="text-xl font-semibold text-gray-800">Sustainable Diet</h3>
+                    </div>
+                    <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                        <li>Eat **seasonal and local** produce.</li>
+                        <li>Reduce **meat and dairy** consumption (especially beef).</li>
+                        <li>Choose **Fair Trade** and ethically sourced products.</li>
+                        <li>Grow your **own herbs or vegetables**.</li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <!-- Gemini API Feature 2: Sustainable Commitment Generator -->
+            <div class="mt-12 p-8 bg-green-100 rounded-xl shadow-2xl border-l-8 border-green-600">
+                <h3 class="text-3xl font-bold text-[#006400] mb-4 flex items-center">
+                    ✨ Generate My Eco-Commitment Plan
+                </h3>
+                <p class="text-gray-700 mb-4">Describe your next major sustainable goal, and EcoGemini will generate a catchy title and **5 concrete steps** to help you achieve it.</p>
+
+                <textarea id="commitment-goal" rows="3" class="w-full p-3 border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 transition shadow-inner" placeholder="E.g., Transitioning my wardrobe to be fully sustainable by 2026." aria-label="Enter your sustainability goal"></textarea>
+
+                <button onclick="generateCommitment()" id="generate-commitment-button"
+                        class="mt-4 bg-green-600 text-white p-3 rounded-lg font-semibold w-full hover:bg-green-700 transition duration-200 flex items-center justify-center disabled:opacity-50">
+                    <span id="commitment-text">Generate My 5-Step Plan</span>
+                    <svg id="commitment-loading-spinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+
+                <!-- Plan Result Area -->
+                <div id="commitment-result" class="mt-6 p-4 bg-white rounded-lg border border-dashed border-green-400 hidden">
+                    <h4 id="result-title" class="text-xl font-bold text-green-700 mb-3"></h4>
+                    <ul id="result-steps" class="list-decimal list-inside space-y-2 text-gray-700"></ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Chatbot Section -->
+        <section id="chatbot" class="section">
+            <h2 class="text-4xl font-extrabold text-[#008000] mb-6 border-b-2 border-green-300 pb-2">✨ Eco-Chatbot: Get Your Green Tips!</h2>
+            <p class="text-gray-600 mb-6">Ask me anything about sustainable living, from composting techniques to finding ethical brands. I'm here to help you make greener choices!</p>
+
+            <div class="bg-white rounded-xl shadow-2xl h-[60vh] flex flex-col p-4">
+                <!-- Message Display Area -->
+                <div id="chat-messages" class="flex-grow overflow-y-auto space-y-3 p-2 mb-4 bg-gray-50 rounded-lg">
+                    <!-- Initial AI message -->
+                    <div class="chat-message ai-message">
+                        Hello! I'm EcoGemini, your Sustainable Life Expert. What sustainable living tip can I help you with today? Try asking, "How can I reduce food waste?"
+                    </div>
+                </div>
+
+                <!-- Input Field and Button -->
+                <div class="flex space-x-3">
+                    <input type="text" id="user-input" placeholder="Ask for a sustainability tip..."
+                           class="flex-grow p-3 border border-green-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition shadow-inner" aria-label="Chat input">
+                    <button onclick="sendMessage()" id="send-button"
+                            class="bg-[#228B22] text-white p-3 rounded-xl font-semibold hover:bg-[#006400] transition duration-200 flex items-center justify-center disabled:opacity-50">
+                        <span id="send-text">Send Tip</span>
+                        <svg id="loading-spinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="section">
+            <h2 class="text-4xl font-extrabold text-[#008000] mb-6 border-b-2 border-green-300 pb-2">About Our Initiative</h2>
+            <p class="text-gray-600 mb-8 text-lg">This platform was created as a group project dedicated to promoting sustainable living and providing actionable advice to our community. We believe every small change contributes to a healthier planet.</p>
+
+            <div class="bg-white p-8 rounded-xl shadow-xl max-w-lg mx-auto border-t-8 border-green-600">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">The Creators</h3>
+                <ul class="space-y-3 text-lg text-gray-700">
+                    <li class="flex items-center">
+                        <span class="text-green-500 text-2xl mr-3">&bull;</span> Aryan
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-green-500 text-2xl mr-3">&bull;</span> Himesh
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-green-500 text-2xl mr-3">&bull;</span> Injamam
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-green-500 text-2xl mr-3">&bull;</span> Anshul
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-green-500 text-2xl mr-3">&bull;</span> Mayank
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#004d40] text-white p-4 mt-8 text-center">
+        <p>&copy; 2024 Sustainable Life Initiative. Powered by EcoGemini.</p>
+    </footer>
+
+    <script>
+        // --- View Management ---
+
+        /**
+         * Switches the active content section.
+         * @param {string} sectionId - The ID of the section to show ('home', 'chatbot', 'about').
+         */
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active-section');
+            });
+            document.getElementById(sectionId).classList.add('active-section');
+
+            // Optional: Update nav button styling if needed, though Tailwind's hover should suffice
+        }
+
+        // Initialize by showing the home section
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+            document.getElementById('user-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        });
+
+        // --- Global Gemini API Configuration ---
+        const API_KEY = "";
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+        const MAX_RETRIES = 5;
+
+        // --- Feature 1: Chatbot (Grounding and Role-Playing) ---
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const sendText = document.getElementById('send-text');
+
+        const CHAT_SYSTEM_PROMPT = "You are 'EcoGemini', a friendly and highly knowledgeable Sustainable Life Expert. Your purpose is to provide practical, easy-to-implement tips on sustainable living, covering topics like waste reduction, energy saving, ethical consumption, and eco-friendly gardening. Keep your responses positive, encouraging, and actionable. Only answer questions related to sustainability.";
+
+        /**
+         * Adds a message to the chat display.
+         * @param {string} text - The message content.
+         * @param {('user'|'ai')} sender - The sender type.
+         */
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chat-message', sender === 'user' ? 'user-message' : 'ai-message');
+            // Basic markdown-to-html transformation (for bolding and new lines)
+            let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            formattedText = formattedText.replace(/\n/g, '<br>');
+
+            messageDiv.innerHTML = formattedText;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight; // Auto-scroll to bottom
+        }
+
+        /**
+         * Disables/enables the input and shows/hides the loading state for the CHAT.
+         * @param {boolean} isLoading
+         */
+        function setChatLoading(isLoading) {
+            userInput.disabled = isLoading;
+            sendButton.disabled = isLoading;
+            if (isLoading) {
+                sendText.textContent = 'Thinking...';
+                loadingSpinner.classList.remove('hidden');
+            } else {
+                sendText.textContent = 'Send Tip';
+                loadingSpinner.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Sends the user's message to the Gemini API with exponential backoff (for the chat).
+         */
+        async function sendMessage() {
+            const userQuery = userInput.value.trim();
+            if (!userQuery) return;
+
+            addMessage(userQuery, 'user');
+            userInput.value = '';
+            setChatLoading(true);
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }], // Use grounding for up-to-date tips
+                systemInstruction: {
+                    parts: [{ text: CHAT_SYSTEM_PROMPT }]
+                },
+            };
+
+            for (let i = 0; i < MAX_RETRIES; i++) {
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429 && i < MAX_RETRIES - 1) {
+                        const delay = Math.pow(2, i) * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(`API returned status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const aiText = result.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't generate a tip right now. Please try again.";
+                    addMessage(aiText, 'ai');
+                    break;
+
+                } catch (error) {
+                    console.error('Gemini API Error (Chat):', error);
+                    if (i === MAX_RETRIES - 1) {
+                        addMessage("I'm sorry, I'm having trouble connecting to my knowledge base right now. Please check your network or try again in a moment.", 'ai');
+                    }
+                }
+            }
+
+            setChatLoading(false);
+        }
+
+        // --- Feature 2: Commitment Generator (Structured Output) ---
+
+        const commitmentGoal = document.getElementById('commitment-goal');
+        const generateCommitmentButton = document.getElementById('generate-commitment-button');
+        const commitmentLoadingSpinner = document.getElementById('commitment-loading-spinner
